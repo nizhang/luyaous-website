@@ -1,0 +1,269 @@
+// About page — Server Component
+// No interactivity needed — purely informational, fully server-rendered for SEO.
+
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+export const metadata: Metadata = {
+  title: 'About Luyao Jiang | EXP Realty — Oakland County Real Estate',
+  description:
+    'Top 5% Metro Detroit real estate agent. Luyao Jiang brings data-driven insight and a client-first approach to buying and selling homes in Novi, Troy, and Oakland County.',
+}
+
+// ─── Static data ──────────────────────────────────────────────────────────────
+
+const achievements = [
+  { value: 'Top 5%',  label: 'Metro Detroit',      sub: 'All Star Agent'           },
+  { value: 'Top 500', label: 'Oakland County',      sub: 'Real Producer'            },
+  { value: '30+',     label: 'Transactions',        sub: 'In a single year'         },
+  { value: '2024',    label: 'All Stars',           sub: 'Real Estate Recognition'  },
+]
+
+const approach = [
+  {
+    icon: '📊',
+    title: 'Data-Driven Strategy',
+    body:  'Every pricing decision, offer, and negotiation is backed by real market data — not guesswork. Luyao analyzes comparable sales, days on market, and micro-trends specific to Oakland County.',
+  },
+  {
+    icon: '🤝',
+    title: 'Full-Service Network',
+    body:  'Access to a pre-vetted team of mortgage lenders, home inspectors, insurance agents, and contractors — covering everything from routine fixes and HVAC to full home remodels. Every professional in the network is trusted and vetted.',
+  },
+  {
+    icon: '📍',
+    title: 'Deep Local Knowledge',
+    body:  'Years of experience in Novi, Troy, Northville, and greater Oakland County means Luyao knows which streets, school districts, and developments matter most to buyers and sellers.',
+  },
+  {
+    icon: '🎯',
+    title: 'Client-First Always',
+    body:  'Your goals, your timeline, your outcome. Whether you\'re a first-time buyer or a seasoned investor, Luyao\'s approach is built entirely around what matters most to you.',
+  },
+]
+
+const credentials = [
+  'NAR Member',
+  'EXP Realty LLC',
+  'Real Estate All Stars 2024',
+  'North Oakland County Board of Realtors',
+  'License #6501419911 · MI Salesperson',
+]
+
+const serviceAreas = ['Novi', 'Troy', 'Northville', 'Royal Oak', 'West Bloomfield', 'Birmingham']
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
+
+export default function AboutPage() {
+  return (
+    <main className="min-h-screen bg-slate-950">
+
+      {/* ── HERO HEADER ────────────────────────────────────────────────────── */}
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-blue-600/10 blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6">
+            <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+            <span className="text-blue-300 text-xs font-mono tracking-widest uppercase">
+              Oakland County Real Estate Expert
+            </span>
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-bold text-white mb-4 tracking-tight">
+            About{' '}
+            <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-400 bg-clip-text text-transparent">
+              Luyao Jiang
+            </span>
+          </h1>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            Top-producing real estate agent serving Novi, Troy, and Oakland County
+            with a data-driven, client-first approach.
+          </p>
+        </div>
+      </section>
+
+      {/* ── BIO SECTION ────────────────────────────────────────────────────── */}
+      <section className="py-16 border-t border-white/[0.05]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-6">
+            {'// bio'}
+          </p>
+
+          <div className="space-y-5 text-slate-300 leading-relaxed text-lg">
+            <p>
+              Luyao Jiang is a top-performing real estate agent serving the Novi, Troy,
+              and greater Oakland County area with EXP Realty LLC. Recognized as a{' '}
+              <span className="text-white font-semibold">Top 5% Metro Detroit All Star Agent</span>{' '}
+              and{' '}
+              <span className="text-white font-semibold">Top 500 Real Producer in Oakland County</span>,
+              Luyao has built a reputation for delivering exceptional results across all price
+              ranges and property types.
+            </p>
+            <p>
+              With over 30 transactions closed in a single year and recognition in the{' '}
+              <span className="text-white font-semibold">Real Estate All Stars 2024</span>,
+              Luyao brings both the experience and the network to handle every aspect of
+              your transaction — from the first showing to the closing table.
+            </p>
+            <p>
+              What truly sets Luyao apart is a{' '}
+              <span className="text-white font-semibold">full contractor network</span>{' '}
+              available to every client — covering routine repairs, HVAC, home improvements,
+              kitchen and bathroom remodels, and everything in between. Whether you&apos;re
+              a buyer who needs work done before move-in, or a seller preparing your home
+              to list, Luyao connects you with trusted, pre-vetted professionals at every step.
+            </p>
+            <p>
+              Beyond residential transactions, Luyao also has deep experience in investment
+              real estate — managing a portfolio of rental properties across Novi, Northville,
+              Troy, and Royal Oak. This investor mindset means understanding a property&apos;s
+              true value, not just its listing price.
+            </p>
+          </div>
+
+          {/* Credential badges */}
+          <div className="flex flex-wrap gap-2 mt-8 mb-8">
+            {credentials.map((c) => (
+              <span
+                key={c}
+                className="px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-medium rounded-lg"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/contact"
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-colors"
+            >
+              Work With Luyao →
+            </Link>
+            <a
+              href="https://www.zillow.com/profile/luyaoj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3 bg-white/[0.05] hover:bg-white/[0.10] text-slate-300 font-medium rounded-xl border border-white/10 transition-colors"
+            >
+              Browse Listings
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ACHIEVEMENTS ───────────────────────────────────────────────────── */}
+      <section className="py-16 border-t border-white/[0.05]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 mb-10">
+            <div className="flex gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-red-500/50" />
+              <div className="w-3 h-3 rounded-full bg-amber-500/50" />
+              <div className="w-3 h-3 rounded-full bg-green-500/50" />
+            </div>
+            <span className="text-slate-500 text-xs font-mono">agent.achievements</span>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {achievements.map((a) => (
+              <div
+                key={a.label}
+                className="bg-white/[0.03] border border-white/[0.07] rounded-xl p-6 hover:border-blue-500/30 transition-colors group"
+              >
+                <div className="text-3xl sm:text-4xl font-bold text-blue-400 font-mono">{a.value}</div>
+                <div className="text-white font-semibold text-sm mt-2">{a.label}</div>
+                <div className="text-slate-500 text-xs mt-0.5">{a.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── MY APPROACH ────────────────────────────────────────────────────── */}
+      <section className="py-16 border-t border-white/[0.05]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-3">
+              {'// approach'}
+            </p>
+            <h2 className="text-3xl font-bold text-white">How I Work</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {approach.map((item) => (
+              <div
+                key={item.title}
+                className="bg-white/[0.03] border border-white/[0.07] rounded-2xl p-7 hover:border-blue-500/20 transition-colors"
+              >
+                <div className="text-3xl mb-4">{item.icon}</div>
+                <h3 className="text-white font-bold text-lg mb-3">{item.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── SERVICE AREAS ──────────────────────────────────────────────────── */}
+      <section className="py-16 border-t border-white/[0.05]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-6">
+            {'// coverage.areas'}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {serviceAreas.map((area) => (
+              <div
+                key={area}
+                className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] rounded-xl"
+              >
+                <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+                <span className="text-slate-300 text-sm font-medium">{area}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ────────────────────────────────────────────────────────────── */}
+      <section className="py-20 border-t border-white/[0.05]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="text-blue-400 text-xs font-mono tracking-widest uppercase mb-4">
+            {'// ready_to_start'}
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            Let&apos;s Find Your Next Home
+          </h2>
+          <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
+            Whether you&apos;re buying, selling, or just exploring the Oakland County
+            market — reach out for a free, no-obligation conversation.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/contact"
+              className="px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-colors"
+            >
+              Get in Touch →
+            </Link>
+            <a
+              href="https://www.zillow.com/profile/luyaoj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 border border-white/20 text-white hover:bg-white/[0.07] font-semibold rounded-xl transition-colors"
+            >
+              Browse Listings
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  )
+}
