@@ -9,9 +9,9 @@ import YouTubeEmbed from '@/components/YouTubeEmbed'
 
 const stats = [
   { label: '// metro_ranking',  end: 5,    prefix: 'Top ', suffix: '%',  sub: 'All Star Agent'        },
-  { label: '// county_rank',    end: 500,  prefix: 'Top ', suffix: '',   sub: 'Real Producer'         },
+  { label: '// exp_rank',       end: 1,    prefix: 'Rank ', suffix: 'st', sub: 'May 2024 · eXp Michigan Residential Agents' },
   { label: '// transactions',   end: 30,   prefix: '',     suffix: '+',  sub: 'In a single year'      },
-  { label: '// recognition',    end: 2024, prefix: '',     suffix: '',   sub: 'Real Estate All Stars' },
+  { label: '// recognition',    end: 100,  prefix: 'Top ', suffix: '',   sub: 'Among 17,000 Oakland County Agents' },
 ]
 
 const marketData = [
