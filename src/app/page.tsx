@@ -2,8 +2,8 @@
 // Like main.c — assembles all sections. Only HeroSearch and CountUp are Client Components.
 
 import Link from 'next/link'
-import HeroSearch from '@/components/HeroSearch'
 import CountUp from '@/components/CountUp'
+import YouTubeEmbed from '@/components/YouTubeEmbed'
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -31,6 +31,15 @@ const serviceAreas = [
 ]
 
 const credentials = ['NAR Member', 'EXP Realty', 'Real Estate All Stars 2024', 'Oakland County Specialist']
+
+const videos = [
+  { id: 'dG_nIIOiHxo', title: 'Oakland County Real Estate — Expert Tips & Market Insights' },
+  { id: 'loekQI4k9p0', title: 'Real Estate Video 2' },
+  { id: 'YmtwSnSAcEs', title: 'Real Estate Video 3' },
+  { id: 'VkmCSWL6U40', title: 'Real Estate Video 4' },
+  { id: '_ba4aA2fQD8', title: 'Real Estate Video 5' },
+  { id: 'jlQzfNT4VQU', title: 'Real Estate Video 6' },
+]
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -88,11 +97,6 @@ export default function HomePage() {
                 Expert real estate guidance for Novi, Troy, and surrounding areas.{' '}
                 Data-driven. Client-first.
               </p>
-
-              {/* Search bar */}
-              <div className="flex justify-center lg:justify-start mb-8">
-                <HeroSearch />
-              </div>
 
               {/* Quick action pills */}
               <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
@@ -262,33 +266,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── FEATURED LISTINGS ─────────────────────────────────────────────── */}
-      <section className="py-20 bg-slate-50">
+      {/* ── YOUTUBE VIDEOS ────────────────────────────────────────────────── */}
+      <section className="py-20 bg-slate-950 border-t border-white/[0.05]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-2">{'// properties'}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Current Listings</h2>
-            <p className="text-slate-500 text-sm mt-3 max-w-md mx-auto">
-              View Luyao&apos;s active listings in real time on Zillow.
+
+          {/* Section header */}
+          <div className="mb-12">
+            <div className="text-blue-400 text-xs font-mono tracking-widest mb-2">
+              {'// media.watch()'}
+            </div>
+            <h2 className="text-3xl font-bold text-white">Featured Videos</h2>
+            <p className="text-slate-400 text-sm mt-3 max-w-xl">
+              Real estate tips, market updates, and local insights — straight from Luyao.
             </p>
           </div>
 
-          <a
-            href="https://www.zillow.com/profile/luyaoj"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block max-w-xl mx-auto rounded-2xl border-2 border-dashed border-slate-200 hover:border-[#006aff] bg-white hover:shadow-lg transition-all duration-300 p-10 text-center"
-          >
-            {/* Zillow wordmark in brand blue */}
-            <div className="text-4xl font-black tracking-tight text-[#006aff] mb-3">zillow</div>
-            <p className="text-slate-600 text-sm mb-6">Browse all of Luyao&apos;s active listings</p>
-            <span className="inline-flex items-center gap-2 px-6 py-3 bg-[#006aff] group-hover:bg-[#0055cc] text-white font-semibold rounded-xl transition-colors text-sm">
-              View on Zillow
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          <div className={`grid gap-6 ${videos.length === 1 ? 'max-w-2xl' : videos.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+            {videos.map((v) => (
+              <YouTubeEmbed key={v.id} videoId={v.id} title={v.title} />
+            ))}
+          </div>
+
+          {/* Link to YouTube channel */}
+          <div className="mt-10">
+            <a
+              href="https://www.youtube.com/@Luyaorealestatemi/videos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-mono transition-colors"
+            >
+              <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
               </svg>
-            </span>
-          </a>
+              → more videos on YouTube
+            </a>
+          </div>
+
         </div>
       </section>
 
@@ -322,56 +335,37 @@ export default function HomePage() {
 
       {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
       <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div>
+            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
+              Your Oakland County<br />Real Estate Expert
+            </h2>
+            <p className="text-slate-600 leading-relaxed mb-4">
+              Luyao Jiang is a top-performing real estate agent serving Novi, Troy, and the greater
+              Oakland County area. Recognized as a Top 5% Metro Detroit agent and Top 500 Real Producer,
+              Luyao brings data-driven insight and a client-first approach to every transaction.
+            </p>
+            <p className="text-slate-600 leading-relaxed mb-8">
+              Whether you&apos;re buying your first home, upgrading to your dream property, or selling
+              for maximum value — Luyao&apos;s comprehensive network ensures a seamless experience from
+              offer to close.
+            </p>
 
-            {/* Photo placeholder */}
-            <div className="relative flex justify-center lg:justify-start">
-              <div className="aspect-[4/5] w-full max-w-sm rounded-3xl bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center overflow-hidden">
-                {/* Replace with <Image> when real agent photo is available */}
-                <svg className="w-36 h-36 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={0.6}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                </svg>
-              </div>
-              {/* Floating badge */}
-              <div className="absolute bottom-6 -right-2 lg:-right-6 bg-white rounded-2xl shadow-lg p-4 border border-slate-100">
-                <div className="text-2xl font-bold text-blue-700 font-mono">Top 5%</div>
-                <div className="text-xs text-slate-500 mt-0.5">Metro Detroit Agent</div>
-              </div>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {credentials.map((badge) => (
+                <span key={badge} className="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">
+                  {badge}
+                </span>
+              ))}
             </div>
 
-            {/* Bio content */}
-            <div>
-              <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
-                Your Oakland County<br />Real Estate Expert
-              </h2>
-              <p className="text-slate-600 leading-relaxed mb-4">
-                Luyao Jiang is a top-performing real estate agent serving Novi, Troy, and the greater
-                Oakland County area. Recognized as a Top 5% Metro Detroit agent and Top 500 Real Producer,
-                Luyao brings data-driven insight and a client-first approach to every transaction.
-              </p>
-              <p className="text-slate-600 leading-relaxed mb-8">
-                Whether you&apos;re buying your first home, upgrading to your dream property, or selling
-                for maximum value — Luyao&apos;s comprehensive network ensures a seamless experience from
-                offer to close.
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8">
-                {credentials.map((badge) => (
-                  <span key={badge} className="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">
-                    {badge}
-                  </span>
-                ))}
-              </div>
-
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
-              >
-                Learn More →
-              </Link>
-            </div>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
+            >
+              Learn More →
+            </Link>
           </div>
         </div>
       </section>

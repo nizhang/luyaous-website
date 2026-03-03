@@ -91,42 +91,78 @@ export default function AboutPage() {
 
       {/* ── BIO SECTION ────────────────────────────────────────────────────── */}
       <section className="py-16 border-t border-white/[0.05]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-6">
-            {'// bio'}
-          </p>
+          {/* Side-by-side English / Chinese bio */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-10">
 
-          <div className="space-y-5 text-slate-300 leading-relaxed text-lg">
-            <p>
-              Luyao Jiang is a top-performing real estate agent serving the Novi, Troy,
-              and greater Oakland County area with EXP Realty LLC. Recognized as a{' '}
-              <span className="text-white font-semibold">Top 5% Metro Detroit All Star Agent</span>{' '}
-              and{' '}
-              <span className="text-white font-semibold">Top 500 Real Producer in Oakland County</span>,
-              Luyao has built a reputation for delivering exceptional results across all price
-              ranges and property types.
-            </p>
-            <p>
-              With over 30 transactions closed in a single year and recognition in the{' '}
-              <span className="text-white font-semibold">Real Estate All Stars 2024</span>,
-              Luyao brings both the experience and the network to handle every aspect of
-              your transaction — from the first showing to the closing table.
-            </p>
-            <p>
-              What truly sets Luyao apart is a{' '}
-              <span className="text-white font-semibold">full contractor network</span>{' '}
-              available to every client — covering routine repairs, HVAC, home improvements,
-              kitchen and bathroom remodels, and everything in between. Whether you&apos;re
-              a buyer who needs work done before move-in, or a seller preparing your home
-              to list, Luyao connects you with trusted, pre-vetted professionals at every step.
-            </p>
-            <p>
-              Beyond residential transactions, Luyao also has deep experience in investment
-              real estate — managing a portfolio of rental properties across Novi, Northville,
-              Troy, and Royal Oak. This investor mindset means understanding a property&apos;s
-              true value, not just its listing price.
-            </p>
+            {/* English */}
+            <div>
+              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-6">
+                {'// bio'}
+              </p>
+              <div className="space-y-5 text-slate-300 leading-relaxed text-base">
+                <p>
+                  Luyao Jiang is a top-performing real estate agent serving the Novi, Troy,
+                  and greater Oakland County area with EXP Realty LLC. Recognized as a{' '}
+                  <span className="text-white font-semibold">Top 5% Metro Detroit All Star Agent</span>{' '}
+                  and{' '}
+                  <span className="text-white font-semibold">Top 500 Real Producer in Oakland County</span>,
+                  Luyao has built a reputation for delivering exceptional results across all price
+                  ranges and property types.
+                </p>
+                <p>
+                  With over 30 transactions closed in a single year and recognition in the{' '}
+                  <span className="text-white font-semibold">Real Estate All Stars 2024</span>,
+                  Luyao brings both the experience and the network to handle every aspect of
+                  your transaction — from the first showing to the closing table.
+                </p>
+                <p>
+                  What truly sets Luyao apart is a{' '}
+                  <span className="text-white font-semibold">full contractor network</span>{' '}
+                  available to every client — covering routine repairs, HVAC, home improvements,
+                  kitchen and bathroom remodels, and everything in between. Whether you&apos;re
+                  a buyer who needs work done before move-in, or a seller preparing your home
+                  to list, Luyao connects you with trusted, pre-vetted professionals at every step.
+                </p>
+                <p>
+                  Beyond residential transactions, Luyao also has deep experience in investment
+                  real estate — managing a portfolio of rental properties across Novi, Northville,
+                  Troy, and Royal Oak. This investor mindset means understanding a property&apos;s
+                  true value, not just its listing price.
+                </p>
+              </div>
+            </div>
+
+            {/* Chinese */}
+            <div>
+              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest mb-6">
+                {'// 中文简介'}
+              </p>
+              <div className="space-y-5 text-slate-300 leading-relaxed text-base">
+                <p>
+                  Luyao 是 EXP Realty LLC 的房产经纪人，主要服务于 Novi、Troy 以及奥克兰县周边地区。她先后获得{' '}
+                  <span className="text-white font-semibold">大底特律前5%全明星经纪人</span>{' '}
+                  和{' '}
+                  <span className="text-white font-semibold">奥克兰县前500名优秀经纪人</span>{' '}
+                  的认可，在不同价位和房产类型上都积累了丰富的成交经验。
+                </p>
+                <p>
+                  Luyao 曾在单年内完成超过30笔交易，并入选{' '}
+                  <span className="text-white font-semibold">2024年房地产全明星</span>。
+                  她熟悉交易全流程，从带看到过户，每个环节都能给到专业的支持和建议。
+                </p>
+                <p>
+                  Luyao 的一大优势是拥有{' '}
+                  <span className="text-white font-semibold">完整的承包商资源网络</span>
+                  ，涵盖日常维修、空调暖气、房屋翻新、厨卫改造等各类需求。不管是买房后需要装修，还是卖房前想提升房屋状态，她都可以帮你联系到靠谱的专业团队。
+                </p>
+                <p>
+                  除了住宅买卖，Luyao 在投资房产方面也有实战经验，自己管理着分布在 Novi、Northville、Troy 和 Royal Oak 的多套出租物业。这让她在评估房产时更关注实际回报，而不只是看挂牌价格。
+                </p>
+              </div>
+            </div>
+
           </div>
 
           {/* Credential badges */}
