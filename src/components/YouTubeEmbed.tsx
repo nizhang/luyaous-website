@@ -52,10 +52,6 @@ export default function YouTubeEmbed({ videoId, title }: Props) {
         </div>
       </div>
 
-      {/* Title bar at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 to-transparent">
-        <p className="text-white text-sm font-medium text-left line-clamp-2">{title}</p>
-      </div>
     </button>
   )
 }

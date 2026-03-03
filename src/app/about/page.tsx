@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 const achievements = [
   { value: 'Top 5%',  label: 'Metro Detroit',      sub: 'All Star Agent'           },
-  { value: 'Top 500', label: 'Oakland County',      sub: 'Real Producer'            },
+  { value: 'Rank 1st', label: 'eXp Michigan',        sub: 'May 2024 · Residential Agents' },
   { value: '30+',     label: 'Transactions',        sub: 'In a single year'         },
-  { value: '2024',    label: 'All Stars',           sub: 'Real Estate Recognition'  },
+  { value: 'Top 100', label: 'Oakland County',      sub: 'Among 17,000 Agents'      },
 ]
 
 const approach = [
