@@ -2,8 +2,10 @@
 // Like main.c — assembles all sections. Only HeroSearch and CountUp are Client Components.
 
 import Link from 'next/link'
+import Image from 'next/image'
 import CountUp from '@/components/CountUp'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
+import profileImg from '@/img/profile.jpg'
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -335,8 +337,24 @@ export default function HomePage() {
 
       {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
       <section className="py-20 bg-slate-50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            {/* Profile photo */}
+            <div className="flex justify-center lg:justify-start">
+              <div className="relative w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
+                <Image
+                  src={profileImg}
+                  alt="Luyao Jiang — Oakland County Top Producer"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 384px, 50vw"
+                />
+              </div>
+            </div>
+
+            {/* Bio content */}
+            <div>
             <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
               Your Oakland County<br />Real Estate Expert
@@ -366,6 +384,8 @@ export default function HomePage() {
             >
               Learn More →
             </Link>
+          </div>
+
           </div>
         </div>
       </section>
