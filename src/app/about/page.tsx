@@ -54,10 +54,9 @@ const credentials = [
   'EXP Realty LLC',
   'Real Estate All Stars 2024',
   'North Oakland County Board of Realtors',
-  'License #6501419911 · MI Salesperson',
 ]
 
-const serviceAreas = ['Novi', 'Troy', 'Northville', 'Royal Oak', 'West Bloomfield', 'Birmingham']
+const serviceAreas = ['Novi', 'Troy', 'Northville', 'Royal Oak', 'West Bloomfield', 'Birmingham','All the surrounding areas']
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
