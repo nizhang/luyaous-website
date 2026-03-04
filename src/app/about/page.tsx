@@ -2,7 +2,14 @@
 // No interactivity needed — purely informational, fully server-rendered for SEO.
 
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
+import badge1 from '@/img/1.jpg'
+import badge2 from '@/img/2.png'
+import badge3 from '@/img/3.jpg'
+import badge4 from '@/img/4.png'
+import badge5 from '@/img/5.jpg'
+import badge6 from '@/img/6.jpg'
 
 export const metadata: Metadata = {
   title: 'About Luyao Jiang | EXP Realty — Oakland County Real Estate',
@@ -93,8 +100,8 @@ export default function AboutPage() {
       <section className="py-16 border-t border-white/[0.05]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Side-by-side English / Chinese bio */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-10">
+          {/* English + Chinese — side by side */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
 
             {/* English */}
             <div>
@@ -174,6 +181,27 @@ export default function AboutPage() {
               >
                 {c}
               </span>
+            ))}
+          </div>
+
+          {/* Award badges */}
+          <div className="flex flex-wrap items-center gap-6 mb-4">
+            {[
+              { src: badge6, alt: 'Hour Media Real Estate All-Star' },
+              { src: badge4, alt: 'Top 100 Oakland County Real Producers 2024' },
+              { src: badge2, alt: 'Top 300 Oakland County Real Producers 2026' },
+              { src: badge5, alt: 'Top 500 Oakland County Real Producers 2023' },
+              { src: badge3, alt: 'Top 500 Oakland County Real Producers 2022' },
+              { src: badge1, alt: 'Oakland County Real Producers' },
+            ].map((badge) => (
+              <div key={badge.alt} className="bg-white rounded-xl p-2 shadow-md">
+                <Image
+                  src={badge.src}
+                  alt={badge.alt}
+                  height={80}
+                  className="h-20 w-auto object-contain"
+                />
+              </div>
             ))}
           </div>
 
