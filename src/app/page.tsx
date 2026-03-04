@@ -174,37 +174,95 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── STATS — terminal / code aesthetic ─────────────────────────────── */}
-      <section className="bg-slate-950 py-16 border-t border-white/[0.05]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ── STATS ─────────────────────────────────────────────────────────── */}
+      <section className="relative bg-slate-950 py-20 border-t border-white/[0.05] overflow-hidden">
 
-          {/* Terminal window chrome */}
-          <div className="flex items-center gap-3 mb-10">
-            <div className="flex gap-1.5">
-              <div className="w-3 h-3 rounded-full bg-red-500/50" />
-              <div className="w-3 h-3 rounded-full bg-amber-500/50" />
-              <div className="w-3 h-3 rounded-full bg-green-500/50" />
-            </div>
-            <span className="text-slate-500 text-xs font-mono">agent.performance.stats</span>
+        {/* Background glow */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-[600px] h-[300px] rounded-full bg-blue-600/10 blur-3xl" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Section label */}
+          <div className="text-center mb-14">
+            <span className="text-blue-400 text-xs font-mono tracking-widest uppercase">
+              {'// agent.performance.stats'}
+            </span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-white/[0.03] border border-white/[0.07] rounded-xl p-6 hover:border-blue-500/30 hover:bg-white/[0.05] transition-all group"
+                className="relative group rounded-2xl p-px bg-gradient-to-b from-blue-500/20 to-transparent hover:from-blue-400/40 transition-all duration-300"
               >
-                {/* Code comment style label */}
-                <div className="text-slate-500 text-xs font-mono mb-3 group-hover:text-blue-500/60 transition-colors">
-                  {stat.label}
+                <div className="rounded-2xl bg-slate-900 p-7 h-full hover:bg-slate-800/80 transition-colors duration-300">
+                  <div className="text-slate-500 text-xs font-mono mb-4 group-hover:text-blue-400/70 transition-colors">
+                    {stat.label}
+                  </div>
+                  <div className="text-4xl sm:text-5xl font-bold font-mono bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent leading-none mb-3">
+                    <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
+                  </div>
+                  <div className="text-slate-400 text-xs leading-relaxed">{stat.sub}</div>
                 </div>
-                {/* Animated number */}
-                <div className="text-3xl sm:text-4xl font-bold text-blue-400 font-mono">
-                  <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
-                </div>
-                <div className="text-slate-500 text-xs mt-2">{stat.sub}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
+      <section className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            {/* Profile photo */}
+            <div className="flex justify-center lg:justify-start">
+              <div className="relative w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
+                <Image
+                  src={profileImg}
+                  alt="Luyao Jiang — Oakland County Top Producer"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 384px, 50vw"
+                />
+              </div>
+            </div>
+
+            {/* Bio content */}
+            <div>
+            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
+              Your Oakland County<br />Real Estate Expert
+            </h2>
+            <p className="text-slate-600 leading-relaxed mb-4">
+              Luyao Jiang is a top-performing real estate agent serving Novi, Troy, and the greater
+              Oakland County area. Recognized as a Top 5% Metro Detroit agent and Top 500 Real Producer,
+              Luyao brings data-driven insight and a client-first approach to every transaction.
+            </p>
+            <p className="text-slate-600 leading-relaxed mb-8">
+              Whether you&apos;re buying your first home, upgrading to your dream property, or selling
+              for maximum value — Luyao&apos;s comprehensive network ensures a seamless experience from
+              offer to close.
+            </p>
+
+            <div className="flex flex-wrap gap-2 mb-8">
+              {credentials.map((badge) => (
+                <span key={badge} className="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">
+                  {badge}
+                </span>
+              ))}
+            </div>
+
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
+            >
+              Learn More →
+            </Link>
+          </div>
+
           </div>
         </div>
       </section>
@@ -331,61 +389,6 @@ export default function HomePage() {
                 <p className="text-slate-500 text-sm leading-relaxed pl-4">{area.description}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            {/* Profile photo */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
-                <Image
-                  src={profileImg}
-                  alt="Luyao Jiang — Oakland County Top Producer"
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 384px, 50vw"
-                />
-              </div>
-            </div>
-
-            {/* Bio content */}
-            <div>
-            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
-              Your Oakland County<br />Real Estate Expert
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              Luyao Jiang is a top-performing real estate agent serving Novi, Troy, and the greater
-              Oakland County area. Recognized as a Top 5% Metro Detroit agent and Top 500 Real Producer,
-              Luyao brings data-driven insight and a client-first approach to every transaction.
-            </p>
-            <p className="text-slate-600 leading-relaxed mb-8">
-              Whether you&apos;re buying your first home, upgrading to your dream property, or selling
-              for maximum value — Luyao&apos;s comprehensive network ensures a seamless experience from
-              offer to close.
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-              {credentials.map((badge) => (
-                <span key={badge} className="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">
-                  {badge}
-                </span>
-              ))}
-            </div>
-
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
-            >
-              Learn More →
-            </Link>
-          </div>
-
           </div>
         </div>
       </section>
