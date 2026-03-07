@@ -8,9 +8,18 @@ import ListingsClient from './ListingsClient'
 import { listings } from '@/data/listings'
 
 export const metadata: Metadata = {
-  title: 'Listings | Luyao Jiang — Oakland County Homes for Sale',
+  title: 'Homes for Sale — Novi, Troy & Oakland County MI',
   description:
     'Browse homes for sale in Novi, Troy, Northville, Royal Oak and greater Oakland County. Filter by price, beds, and status. Listed by Luyao Jiang, EXP Realty.',
+  openGraph: {
+    title: 'Homes for Sale in Novi, Troy & Oakland County MI',
+    description:
+      'Browse homes for sale across Oakland County. Filter by price, beds, and status. Luyao Jiang · EXP Realty.',
+    url: 'https://luyaous.com/listings',
+  },
+  alternates: {
+    canonical: 'https://luyaous.com/listings',
+  },
 }
 
 export default function ListingsPage() {

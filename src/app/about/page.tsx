@@ -12,9 +12,18 @@ import badge5 from '@/img/5.jpg'
 import badge6 from '@/img/6.jpg'
 
 export const metadata: Metadata = {
-  title: 'About Luyao Jiang | EXP Realty — Oakland County Real Estate',
+  title: 'About — Oakland County Real Estate Expert',
   description:
     'Top 5% Metro Detroit real estate agent. Luyao Jiang brings data-driven insight and a client-first approach to buying and selling homes in Novi, Troy, and Oakland County.',
+  openGraph: {
+    title: 'About Luyao Jiang — Oakland County Real Estate Expert',
+    description:
+      'Top 5% Metro Detroit real estate agent. Data-driven, client-first approach for buyers and sellers in Novi, Troy, and Oakland County.',
+    url: 'https://luyaous.com/about',
+  },
+  alternates: {
+    canonical: 'https://luyaous.com/about',
+  },
 }
 
 // ─── Static data ──────────────────────────────────────────────────────────────

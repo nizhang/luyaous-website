@@ -45,9 +45,43 @@ const videos = [
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: 'Luyao Jiang',
+  url: 'https://luyaous.com',
+  description:
+    'Top 5% Metro Detroit real estate agent. Ranked #1 among eXp Michigan residential agents (May 2024). Specializing in Novi, Troy, Northville, Royal Oak, West Bloomfield, and Oakland County.',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Novi',
+    addressRegion: 'MI',
+    addressCountry: 'US',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Novi',            containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Troy',            containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Northville',      containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Royal Oak',       containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'West Bloomfield', containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Birmingham',      containedInPlace: { '@type': 'State', name: 'Michigan' } },
+  ],
+  sameAs: [
+    'https://www.youtube.com/@Luyaorealestatemi',
+  ],
+  memberOf: {
+    '@type': 'Organization',
+    name: 'EXP Realty LLC',
+  },
+}
+
 export default function HomePage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       {/* ── HERO ──────────────────────────────────────────────────────────────
           Layout: text left + floating data cards right (desktop)

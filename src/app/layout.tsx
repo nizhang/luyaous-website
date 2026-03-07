@@ -16,16 +16,48 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Luyao Jiang | EXP Realty — Novi & Troy Michigan Real Estate',
+  metadataBase: new URL('https://luyaous.com'),
+  title: {
+    default: 'Luyao Jiang | EXP Realty — Novi & Troy Michigan Real Estate',
+    template: '%s | Luyao Jiang · EXP Realty',
+  },
   description:
     'Top 5% Metro Detroit real estate agent serving Novi, Troy, Northville, Royal Oak and Oakland County. Expert home buying and selling by Luyao Jiang, EXP Realty.',
   keywords: [
-    'Novi MI real estate',
+    'Novi MI real estate agent',
     'Troy MI homes for sale',
     'Oakland County realtor',
     'Luyao Jiang realtor',
     'EXP Realty Michigan',
+    'Metro Detroit homes for sale',
+    'Northville MI real estate',
+    'West Bloomfield homes',
+    'Birmingham MI realtor',
+    'buy home Oakland County',
+    'sell home Oakland County',
+    'Michigan real estate agent',
+    '姜路遥 房产经纪人',
   ],
+  authors: [{ name: 'Luyao Jiang', url: 'https://luyaous.com/about' }],
+  creator: 'Luyao Jiang',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://luyaous.com',
+    siteName: 'Luyao Jiang Real Estate',
+    title: 'Luyao Jiang | EXP Realty — Novi & Troy Michigan Real Estate',
+    description:
+      'Top 5% Metro Detroit real estate agent serving Novi, Troy, Northville, Royal Oak and Oakland County.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Luyao Jiang | EXP Realty — Michigan Real Estate',
+    description:
+      'Top 5% Metro Detroit real estate agent. Serving Novi, Troy, and Oakland County.',
+  },
+  alternates: {
+    canonical: 'https://luyaous.com',
+  },
 }
 
 export default function RootLayout({

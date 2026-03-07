@@ -5,9 +5,18 @@ import type { Metadata } from 'next'
 import ContactForm from './ContactForm'
 
 export const metadata: Metadata = {
-  title: 'Contact | Luyao Jiang — EXP Realty',
+  title: 'Contact — Free Home Valuation & Consultation',
   description:
     'Get in touch with Luyao Jiang, Oakland County real estate expert. Free home valuations, buying and selling consultations for Novi, Troy, and surrounding areas.',
+  openGraph: {
+    title: 'Contact Luyao Jiang — Free Home Valuation & Consultation',
+    description:
+      'Reach Oakland County real estate expert Luyao Jiang. Free valuations and buying/selling consultations for Novi, Troy, and surrounding areas.',
+    url: 'https://luyaous.com/contact',
+  },
+  alternates: {
+    canonical: 'https://luyaous.com/contact',
+  },
 }
 
 const steps = [
