@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   description:
     'Top 5% Metro Detroit real estate agent serving Novi, Troy, Northville, Royal Oak and Oakland County. Expert home buying and selling by Luyao Jiang, EXP Realty.',
   keywords: [
+    // English — location + role
     'Novi MI real estate agent',
     'Troy MI homes for sale',
     'Oakland County realtor',
@@ -36,7 +37,19 @@ export const metadata: Metadata = {
     'buy home Oakland County',
     'sell home Oakland County',
     'Michigan real estate agent',
+    // Chinese-community search terms (English)
+    'Novi Chinese realtor',
+    'Oakland County Chinese realtor',
+    'Michigan Chinese realtor',
+    'Troy Chinese realtor',
+    'Metro Detroit Chinese real estate agent',
+    'Chinese speaking realtor Michigan',
+    // Chinese-language keywords
     '姜路遥 房产经纪人',
+    'Novi 华人房产经纪',
+    '密歇根华人房产经纪人',
+    '奥克兰县买房卖房',
+    '底特律华人地产',
   ],
   authors: [{ name: 'Luyao Jiang', url: 'https://luyaous.com/about' }],
   creator: 'Luyao Jiang',
