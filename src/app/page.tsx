@@ -10,10 +10,10 @@ import profileImg from '@/img/profile.jpg'
 // ─── Static data ─────────────────────────────────────────────────────────────
 
 const stats = [
-  { label: '// metro_ranking',  end: 5,    prefix: 'Top ', suffix: '%',  sub: 'All Star Agent'        },
-  { label: '// exp_rank',       end: 1,    prefix: 'Rank ', suffix: 'st', sub: 'May 2024 · eXp Michigan Residential Agents' },
-  { label: '// transactions',   end: 30,   prefix: '',     suffix: '+',  sub: 'In a single year'      },
-  { label: '// recognition',    end: 100,  prefix: 'Top ', suffix: '',   sub: 'Among 17,000 Oakland County Agents' },
+  { label: '// metro_ranking',   end: 5,   prefix: 'Top ', suffix: '%',  sub: 'Hour Magazine All-Star · Metro Detroit'  },
+  { label: '// families_served', end: 146, prefix: '',     suffix: '+',  sub: 'Families Served with Excellence'         },
+  { label: '// sales_volume',    end: 80,  prefix: '$',    suffix: 'M+', sub: 'Total Lifetime Sales Volume'             },
+  { label: '// recognition',     end: 100, prefix: 'Top ', suffix: '',   sub: 'Among 17,000 Oakland County Agents'     },
 ]
 
 const marketData = [
@@ -129,9 +129,14 @@ export default function HomePage() {
                 <span className="text-white">in Oakland County</span>
               </h1>
 
-              <p className="text-slate-400 text-lg max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed">
+              <p className="text-slate-400 text-lg max-w-lg mx-auto lg:mx-0 mb-3 leading-relaxed">
                 Expert real estate guidance for Novi, Troy, and surrounding areas.{' '}
                 Data-driven. Client-first.
+              </p>
+
+              {/* Chinese-language tagline — SEO signal + serves Chinese-speaking clients */}
+              <p className="text-slate-500 text-sm max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed">
+                专业服务密歇根华人买房卖房 · Novi / Troy / Oakland County 华人房产经纪人
               </p>
 
               {/* Quick action pills */}

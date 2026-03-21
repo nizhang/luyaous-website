@@ -33,6 +33,9 @@ export default function Navbar() {
             <a href="https://www.zillow.com/profile/luyaoj" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">
               Listings
             </a>
+            <Link href="/services" className="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">
+              Services
+            </Link>
             <Link href="/about" className="text-sm font-medium text-slate-600 hover:text-blue-700 transition-colors">
               About
             </Link>
@@ -79,6 +82,9 @@ export default function Navbar() {
           <a href="https://www.zillow.com/profile/luyaoj" target="_blank" rel="noopener noreferrer" className="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-50 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>
             Listings
           </a>
+          <Link href="/services" className="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-50 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>
+            Services
+          </Link>
           <Link href="/about" className="block px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-50 rounded-lg transition-colors" onClick={() => setMenuOpen(false)}>
             About
           </Link>
