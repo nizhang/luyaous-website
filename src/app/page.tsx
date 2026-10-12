@@ -17,10 +17,10 @@ const stats = [
 ]
 
 const marketData = [
-  { label: 'Median Sale Price',  end: 487, prefix: '$', suffix: 'K',    bar: 72 },
-  { label: 'Active Listings',    end: 247, prefix: '',  suffix: '',      bar: 55 },
-  { label: 'Avg Days on Market', end: 18,  prefix: '',  suffix: ' days', bar: 25 },
-  { label: 'Sale-to-List Ratio', end: 102, prefix: '',  suffix: '%',     bar: 92 },
+  { label: 'Median Sale Price',  end: 395,  prefix: '$', suffix: 'K',    bar: 66 },
+  { label: 'Active Listings',    end: 3414, prefix: '',  suffix: '',      bar: 60 },
+  { label: 'Avg Days on Market', end: 23,   prefix: '',  suffix: ' days', bar: 30 },
+  { label: 'Sale-to-List Ratio', end: 100,  prefix: '',  suffix: '%',     bar: 90 },
 ]
 
 const serviceAreas = [
@@ -170,7 +170,7 @@ export default function HomePage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                   <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Active</span>
                 </div>
-                <div className="text-4xl font-bold text-white font-mono">247</div>
+                <div className="text-4xl font-bold text-white font-mono">3,414</div>
                 <div className="text-slate-500 text-xs mt-1.5 font-mono">listings · Oakland Co.</div>
               </div>
 
@@ -183,8 +183,8 @@ export default function HomePage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                   <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Median</span>
                 </div>
-                <div className="text-4xl font-bold text-white font-mono">$487K</div>
-                <div className="text-slate-500 text-xs mt-1.5 font-mono">sale price · Q1 2026</div>
+                <div className="text-4xl font-bold text-white font-mono">$395K</div>
+                <div className="text-slate-500 text-xs mt-1.5 font-mono">sale price · Jun 2026</div>
               </div>
 
               {/* Card 3 — Days on Market */}
@@ -196,7 +196,7 @@ export default function HomePage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Speed</span>
                 </div>
-                <div className="text-4xl font-bold text-white font-mono">18</div>
+                <div className="text-4xl font-bold text-white font-mono">23</div>
                 <div className="text-slate-500 text-xs mt-1.5 font-mono">avg. days on market</div>
               </div>
             </div>
@@ -318,7 +318,7 @@ export default function HomePage() {
               </div>
               <h2 className="text-3xl font-bold text-white">Market Pulse</h2>
             </div>
-            <span className="text-slate-500 text-xs font-mono">{'// updated Q1 2026'}</span>
+            <span className="text-slate-500 text-xs font-mono">{'// updated Jun 2026 · source: Realcomp MLS'}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -351,8 +351,8 @@ export default function HomePage() {
                 <div className="text-blue-400 font-mono text-xl mt-1">Market</div>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                Oakland County is experiencing strong demand with limited inventory.
-                Homes are selling at or above asking price — an optimal time to list.
+                Oakland County prices are up 3.9% year over year with only ~2 months of supply.
+                Inventory is rising, but well-priced homes still sell at full asking price — a strong time to list.
               </p>
               <Link
                 href="/contact"
