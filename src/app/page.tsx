@@ -1,38 +1,50 @@
-// Homepage — Server Component
-// Like main.c — assembles all sections. Only HeroSearch and CountUp are Client Components.
-
 import Link from 'next/link'
 import Image from 'next/image'
 import CountUp from '@/components/CountUp'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
 import profileImg from '@/img/profile.jpg'
+import heroImg from '@/img/hero.jpg'
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
 const stats = [
-  { label: '// metro_ranking',   end: 5,   prefix: 'Top ', suffix: '%',  sub: 'Hour Magazine All-Star · Metro Detroit'  },
-  { label: '// families_served', end: 146, prefix: '',     suffix: '+',  sub: 'Families Served with Excellence'         },
-  { label: '// sales_volume',    end: 80,  prefix: '$',    suffix: 'M+', sub: 'Total Lifetime Sales Volume'             },
-  { label: '// recognition',     end: 100, prefix: 'Top ', suffix: '',   sub: 'Among 17,000 Oakland County Agents'     },
+  { label: 'Metro Ranking',   end: 5,   prefix: 'Top ', suffix: '%',  sub: 'Hour Magazine All-Star · Metro Detroit'    },
+  { label: 'Families Served', end: 146, prefix: '',     suffix: '+',  sub: 'Families Served with Excellence'           },
+  { label: 'Sales Volume',    end: 80,  prefix: '$',    suffix: 'M+', sub: 'Total Lifetime Sales Volume'               },
+  { label: 'Recognition',     end: 100, prefix: 'Top ', suffix: '',   sub: 'Among 17,000 Greater Detroit Agents'       },
 ]
 
 const marketData = [
-  { label: 'Median Sale Price',  end: 395,  prefix: '$', suffix: 'K',    bar: 66 },
-  { label: 'Active Listings',    end: 3414, prefix: '',  suffix: '',      bar: 60 },
-  { label: 'Avg Days on Market', end: 23,   prefix: '',  suffix: ' days', bar: 30 },
+  { label: 'Median Sale Price',  end: 395,  prefix: '$', suffix: 'K',    bar: 55 },
+  { label: 'Active Listings',    end: 8500, prefix: '',  suffix: '+',    bar: 70 },
+  { label: 'Avg Days on Market', end: 28,   prefix: '',  suffix: ' days', bar: 35 },
   { label: 'Sale-to-List Ratio', end: 100,  prefix: '',  suffix: '%',     bar: 90 },
 ]
 
 const serviceAreas = [
-  { name: 'Novi',             description: 'High-tech corridor, Twelve Oaks area, top-rated schools'       },
-  { name: 'Troy',             description: 'Corporate hub, luxury homes, award-winning school district'     },
-  { name: 'Northville',       description: 'Charming downtown, family-friendly, historic character'         },
-  { name: 'Royal Oak',        description: 'Vibrant urban living, arts district, walkable neighborhoods'    },
-  { name: 'West Bloomfield',  description: 'Lakefront properties, upscale communities, quiet suburbs'       },
-  { name: 'Birmingham',       description: 'Premier luxury, boutique shopping, high-end dining'             },
+  {
+    county: 'Oakland County',
+    highlight: 'Premier Communities',
+    cities: ['Birmingham', 'Bloomfield Hills', 'Troy', 'Novi', 'West Bloomfield', 'Royal Oak', 'Northville', 'Clarkston'],
+  },
+  {
+    county: 'Wayne County',
+    highlight: 'Urban & Established',
+    cities: ['Grosse Pointe', 'Detroit', 'Livonia', 'Canton', 'Plymouth', 'Dearborn'],
+  },
+  {
+    county: 'Macomb County',
+    highlight: 'Growing Communities',
+    cities: ['Sterling Heights', 'Shelby Township', 'Clinton Township', 'St. Clair Shores'],
+  },
+  {
+    county: 'Washtenaw County',
+    highlight: 'University Town & Beyond',
+    cities: ['Ann Arbor', 'Saline', 'Ypsilanti'],
+  },
 ]
 
-const credentials = ['NAR Member', 'EXP Realty', 'Real Estate All Stars 2024', 'Oakland County Specialist']
+const credentials = ['NAR Member', 'EXP Realty', 'Real Estate All Stars 2024', 'Metro Detroit Specialist']
 
 const videos = [
   { id: 'dG_nIIOiHxo', title: 'Oakland County Real Estate — Expert Tips & Market Insights' },
@@ -43,7 +55,7 @@ const videos = [
   { id: 'jlQzfNT4VQU', title: 'Real Estate Video 6' },
 ]
 
-// ─── Page ─────────────────────────────────────────────────────────────────────
+// ─── SEO ─────────────────────────────────────────────────────────────────────
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -51,7 +63,7 @@ const jsonLd = {
   name: 'Luyao Jiang',
   url: 'https://luyaous.com',
   description:
-    'Top 5% Metro Detroit real estate agent. Ranked #1 among eXp Michigan residential agents (May 2024). Specializing in Novi, Troy, Northville, Royal Oak, West Bloomfield, and Oakland County.',
+    'Top 5% Metro Detroit real estate agent. Serving Oakland County, Wayne County, Macomb County, Washtenaw County, and all of Greater Detroit.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Novi',
@@ -59,192 +71,110 @@ const jsonLd = {
     addressCountry: 'US',
   },
   areaServed: [
-    { '@type': 'City', name: 'Novi',            containedInPlace: { '@type': 'State', name: 'Michigan' } },
-    { '@type': 'City', name: 'Troy',            containedInPlace: { '@type': 'State', name: 'Michigan' } },
-    { '@type': 'City', name: 'Northville',      containedInPlace: { '@type': 'State', name: 'Michigan' } },
-    { '@type': 'City', name: 'Royal Oak',       containedInPlace: { '@type': 'State', name: 'Michigan' } },
-    { '@type': 'City', name: 'West Bloomfield', containedInPlace: { '@type': 'State', name: 'Michigan' } },
-    { '@type': 'City', name: 'Birmingham',      containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'AdministrativeArea', name: 'Oakland County',   containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'AdministrativeArea', name: 'Wayne County',     containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'AdministrativeArea', name: 'Macomb County',    containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'AdministrativeArea', name: 'Washtenaw County', containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Birmingham',    containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Bloomfield Hills', containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Troy',          containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Novi',          containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Grosse Pointe', containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Ann Arbor',     containedInPlace: { '@type': 'State', name: 'Michigan' } },
   ],
-  sameAs: [
-    'https://www.youtube.com/@Luyaorealestatemi',
-  ],
-  memberOf: {
-    '@type': 'Organization',
-    name: 'EXP Realty LLC',
-  },
+  sameAs: ['https://www.youtube.com/@Luyaorealestatemi'],
+  memberOf: { '@type': 'Organization', name: 'EXP Realty LLC' },
 }
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function HomePage() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── HERO ──────────────────────────────────────────────────────────────
-          Layout: text left + floating data cards right (desktop)
-          Mobile: single column, floating cards hidden               */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-slate-950">
+      {/* ── HERO ─────────────────────────────────────────────────────────────
+          Full-screen dark warm gradient — replace the inner div with an
+          <Image fill className="object-cover" /> + overlay div once you have
+          a property photo.                                                   */}
+      <section className="relative min-h-screen flex items-end overflow-hidden">
 
-        {/* Gradient base */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950" />
-
-        {/* Dot-grid overlay — the "tech grid" texture */}
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
+        {/* Hero photo */}
+        <Image
+          src={heroImg}
+          alt="Luxury home in Greater Detroit"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
         />
 
-        {/* Glow orbs — large blurred circles for depth */}
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] rounded-full bg-indigo-600/15 blur-3xl pointer-events-none" />
+        {/* Dark overlay — makes text readable */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1C1007]/90 via-[#1C1007]/65 to-[#1C1007]/30" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
-          <div className="grid lg:grid-cols-[1fr,480px] gap-16 items-center">
+        {/* Gradient fade at bottom for smooth section transition */}
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#2C1810] to-transparent pointer-events-none" />
 
-            {/* ── Left: text content ── */}
-            <div className="text-center lg:text-left">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 pt-32">
 
-              {/* Live badge */}
-              <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-8">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-                <span className="text-blue-300 text-xs font-mono tracking-widest uppercase">
-                  Serving Oakland County, Michigan
-                </span>
-              </div>
+          {/* Location label */}
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-14 h-px bg-copper" />
+            <span className="text-copper text-xs tracking-[0.3em] uppercase">Greater Detroit · Metro Michigan</span>
+          </div>
 
-              {/* Gradient headline */}
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
-                <span className="text-white">Find Your</span>
-                <br />
-                <span className="bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-400 bg-clip-text text-transparent">
-                  Dream Home
-                </span>
-                <br />
-                <span className="text-white">in Oakland County</span>
-              </h1>
+          {/* Headline */}
+          <h1 className="font-playfair text-cream leading-[0.92] tracking-tight mb-8">
+            <span className="block text-5xl sm:text-6xl lg:text-7xl font-normal">Your</span>
+            <span className="block text-6xl sm:text-7xl lg:text-8xl italic text-copper">Dream Home</span>
+            <span className="block text-5xl sm:text-6xl lg:text-7xl font-normal">Awaits.</span>
+          </h1>
 
-              <p className="text-slate-400 text-lg max-w-lg mx-auto lg:mx-0 mb-3 leading-relaxed">
-                Expert real estate guidance for Novi, Troy, and surrounding areas.{' '}
-                Data-driven. Client-first.
-              </p>
+          <p className="text-cream/60 text-lg max-w-lg mb-3 leading-relaxed">
+            White-glove real estate guidance across the entire Metro Detroit area —
+            from Birmingham to Grosse Pointe, Novi to Ann Arbor.
+          </p>
+          <p className="text-cream/35 text-sm mb-12">
+            专业服务整个大底特律地区华人买房卖房
+          </p>
 
-              {/* Chinese-language tagline — SEO signal + serves Chinese-speaking clients */}
-              <p className="text-slate-500 text-sm max-w-lg mx-auto lg:mx-0 mb-10 leading-relaxed">
-                专业服务密歇根华人买房卖房 · Novi / Troy / Oakland County 华人房产经纪人
-              </p>
-
-              {/* Quick action pills */}
-              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                <a href="https://www.zillow.com/profile/luyaoj" target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-white/[0.08] hover:bg-white/[0.15] text-slate-300 text-sm font-medium rounded-xl border border-white/10 transition-all">
-                  Browse Listings
-                </a>
-                <Link href="/contact" className="px-5 py-2.5 bg-white/[0.08] hover:bg-white/[0.15] text-slate-300 text-sm font-medium rounded-xl border border-white/10 transition-all">
-                  Get in Touch
-                </Link>
-              </div>
-            </div>
-
-            {/* ── Right: floating glassmorphic data cards (desktop only) ── */}
-            <div className="hidden lg:block relative h-[440px]">
-
-              {/* Decorative rings */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 rounded-full border border-blue-500/10" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-blue-500/5" />
-
-              {/* Connector lines between cards */}
-              <div className="absolute top-[148px] left-[100px] w-px h-20 bg-gradient-to-b from-blue-500/25 to-transparent" />
-              <div className="absolute top-[148px] right-[80px] w-px h-20 bg-gradient-to-b from-blue-500/25 to-transparent" />
-
-              {/* Card 1 — Active Listings */}
-              <div
-                className="absolute top-0 left-0 w-52 bg-slate-800/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-blue-500/40 transition-colors cursor-default"
-                style={{ animation: 'float 6s ease-in-out infinite' }}
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                  <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Active</span>
-                </div>
-                <div className="text-4xl font-bold text-white font-mono">3,414</div>
-                <div className="text-slate-500 text-xs mt-1.5 font-mono">listings · Oakland Co.</div>
-              </div>
-
-              {/* Card 2 — Median Price */}
-              <div
-                className="absolute top-[148px] right-0 w-52 bg-slate-800/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-blue-500/40 transition-colors cursor-default"
-                style={{ animation: 'float 6s ease-in-out infinite 2s' }}
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                  <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Median</span>
-                </div>
-                <div className="text-4xl font-bold text-white font-mono">$395K</div>
-                <div className="text-slate-500 text-xs mt-1.5 font-mono">sale price · Jun 2026</div>
-              </div>
-
-              {/* Card 3 — Days on Market */}
-              <div
-                className="absolute bottom-0 left-12 w-52 bg-slate-800/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-blue-500/40 transition-colors cursor-default"
-                style={{ animation: 'float 6s ease-in-out infinite 4s' }}
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  <span className="text-slate-400 text-xs font-mono tracking-widest uppercase">Speed</span>
-                </div>
-                <div className="text-4xl font-bold text-white font-mono">23</div>
-                <div className="text-slate-500 text-xs mt-1.5 font-mono">avg. days on market</div>
-              </div>
-            </div>
-
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-4">
+            <a href="https://www.zillow.com/profile/luyaoj" target="_blank" rel="noopener noreferrer"
+              className="px-8 py-3.5 bg-copper hover:bg-copper/90 text-white text-sm font-semibold tracking-widest uppercase transition-colors">
+              Browse Listings
+            </a>
+            <Link href="/contact"
+              className="px-8 py-3.5 border border-cream/25 hover:border-copper text-cream/80 hover:text-copper text-sm font-medium tracking-widest uppercase transition-colors">
+              Free Consult
+            </Link>
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-600">
-          <span className="text-xs font-mono tracking-widest uppercase">scroll</span>
-          <svg className="w-4 h-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
-          </svg>
+        <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 text-cream/30">
+          <span className="text-[10px] tracking-[0.3em] uppercase" style={{ writingMode: 'vertical-rl' }}>Scroll</span>
         </div>
       </section>
 
-      {/* ── STATS ─────────────────────────────────────────────────────────── */}
-      <section className="relative bg-slate-950 py-20 border-t border-white/[0.05] overflow-hidden">
+      {/* ── STATS ─────────────────────────────────────────────────────────────
+          Cream background — editorial divider-top style stats             */}
+      <section className="py-24 bg-cream">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Background glow */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-[600px] h-[300px] rounded-full bg-blue-600/10 blur-3xl" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Section label */}
-          <div className="text-center mb-14">
-            <span className="text-blue-400 text-xs font-mono tracking-widest uppercase">
-              {'// agent.performance.stats'}
-            </span>
+          <div className="flex items-center gap-4 mb-16">
+            <div className="w-14 h-px bg-copper" />
+            <span className="text-copper text-xs tracking-[0.3em] uppercase">By The Numbers</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="relative group rounded-2xl p-px bg-gradient-to-b from-blue-500/20 to-transparent hover:from-blue-400/40 transition-all duration-300"
-              >
-                <div className="rounded-2xl bg-slate-900 p-7 h-full hover:bg-slate-800/80 transition-colors duration-300">
-                  <div className="text-slate-500 text-xs font-mono mb-4 group-hover:text-blue-400/70 transition-colors">
-                    {stat.label}
-                  </div>
-                  <div className="text-4xl sm:text-5xl font-bold font-mono bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent leading-none mb-3">
-                    <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-slate-400 text-xs leading-relaxed">{stat.sub}</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 md:gap-x-0 md:divide-x md:divide-warm-line">
+            {stats.map((stat, i) => (
+              <div key={stat.label} className={`${i > 0 ? 'md:pl-10' : ''} border-t-2 border-copper pt-6`}>
+                <div className="text-5xl sm:text-6xl font-bold font-playfair text-copper leading-none mb-3">
+                  <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
                 </div>
+                <div className="text-[#1A1A1A] font-semibold text-sm mb-1">{stat.label}</div>
+                <div className="text-stone text-xs leading-relaxed">{stat.sub}</div>
               </div>
             ))}
           </div>
@@ -252,16 +182,16 @@ export default function HomePage() {
       </section>
 
       {/* ── ABOUT TEASER ──────────────────────────────────────────────────── */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-24 bg-cream-alt">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
             {/* Profile photo */}
-            <div className="flex justify-center lg:justify-start">
-              <div className="relative w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-xl">
+            <div>
+              <div className="relative aspect-[3/4] max-w-sm rounded-sm overflow-hidden shadow-2xl">
                 <Image
                   src={profileImg}
-                  alt="Luyao Jiang — Oakland County Top Producer"
+                  alt="Luyao Jiang — Greater Detroit Real Estate Expert"
                   fill
                   className="object-cover object-top"
                   sizes="(max-width: 1024px) 384px, 50vw"
@@ -269,187 +199,195 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Bio content */}
+            {/* Text */}
             <div>
-            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-3">{'// about'}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">
-              Your Oakland County<br />Real Estate Expert
-            </h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              Luyao Jiang is a top-performing real estate agent serving Novi, Troy, and the greater
-              Oakland County area. Recognized as a Top 5% Metro Detroit agent and Top 500 Real Producer,
-              Luyao brings data-driven insight and a client-first approach to every transaction.
-            </p>
-            <p className="text-slate-600 leading-relaxed mb-8">
-              Whether you&apos;re buying your first home, upgrading to your dream property, or selling
-              for maximum value — Luyao&apos;s comprehensive network ensures a seamless experience from
-              offer to close.
-            </p>
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-14 h-px bg-copper" />
+                <span className="text-copper text-xs tracking-[0.3em] uppercase">About Luyao</span>
+              </div>
+              <h2 className="text-4xl sm:text-5xl font-playfair text-[#1A1A1A] leading-tight mb-6">
+                Greater Detroit&apos;s<br />
+                <span className="italic text-copper">Trusted Expert</span>
+              </h2>
+              <p className="text-stone leading-relaxed mb-4">
+                Luyao Jiang is a top-producing real estate agent with EXP Realty LLC, serving
+                clients across the entire Metro Detroit area. Recognized as a Top 5% Metro Detroit
+                agent and Top 500 Real Producer in Oakland County, Luyao delivers exceptional
+                results at every price point.
+              </p>
+              <p className="text-stone leading-relaxed mb-10">
+                Whether you&apos;re buying your first home in Novi, upgrading to a Birmingham
+                estate, or selling for maximum value in Grosse Pointe — Luyao&apos;s deep local
+                knowledge and comprehensive contractor network ensures a seamless experience.
+              </p>
 
-            <div className="flex flex-wrap gap-2 mb-8">
-              {credentials.map((badge) => (
-                <span key={badge} className="px-3 py-1.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-lg border border-blue-100">
-                  {badge}
-                </span>
-              ))}
+              <div className="flex flex-wrap gap-2 mb-10">
+                {credentials.map((badge) => (
+                  <span key={badge} className="px-3 py-1.5 border border-warm-line text-stone text-xs tracking-wide">
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
+              <Link href="/about"
+                className="inline-flex items-center gap-3 text-[#1A1A1A] hover:text-copper font-medium text-sm tracking-widest uppercase transition-colors group">
+                <span>Learn More</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
             </div>
-
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-semibold rounded-xl transition-colors"
-            >
-              Learn More →
-            </Link>
-          </div>
 
           </div>
         </div>
       </section>
 
-      {/* ── MARKET PULSE — data dashboard ─────────────────────────────────── */}
-      <section className="bg-slate-950 py-16 border-t border-white/[0.05]">
+      {/* ── MARKET PULSE ─────────────────────────────────────────────────────
+          Dark warm section for visual contrast                             */}
+      <section className="py-24" style={{ background: 'linear-gradient(160deg, #1C1007 0%, #2C1810 60%, #3D2B1F 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Section header */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+            {/* Left: data */}
             <div>
-              <div className="text-blue-400 text-xs font-mono tracking-widest mb-2">
-                {`> market.getData('oakland-county')`}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-14 h-px bg-copper" />
+                <span className="text-copper text-xs tracking-[0.3em] uppercase">Market Insights</span>
               </div>
-              <h2 className="text-3xl font-bold text-white">Market Pulse</h2>
-            </div>
-            <span className="text-slate-500 text-xs font-mono">{'// updated Jun 2026 · source: Realcomp MLS'}</span>
-          </div>
+              <h2 className="text-4xl sm:text-5xl font-playfair text-cream leading-tight mb-3">
+                Metro Detroit<br /><span className="italic">Market Pulse</span>
+              </h2>
+              <p className="text-cream/40 text-xs tracking-widest uppercase mb-12">Updated Jun 2026 · Realcomp MLS</p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-            {/* Data rows with progress bars */}
-            <div className="space-y-8">
-              {marketData.map((item) => (
-                <div key={item.label}>
-                  <div className="flex justify-between items-center mb-2.5">
-                    <span className="text-slate-400 text-sm">{item.label}</span>
-                    <span className="text-white font-mono font-bold text-sm">
-                      <CountUp end={item.end} prefix={item.prefix} suffix={item.suffix} />
-                    </span>
+              <div className="space-y-8">
+                {marketData.map((item) => (
+                  <div key={item.label}>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-cream/60 text-sm">{item.label}</span>
+                      <span className="text-cream font-playfair font-bold text-sm">
+                        <CountUp end={item.end} prefix={item.prefix} suffix={item.suffix} />
+                      </span>
+                    </div>
+                    <div className="h-px bg-cream/10">
+                      <div className="h-full bg-copper transition-all" style={{ width: `${item.bar}%` }} />
+                    </div>
                   </div>
-                  <div className="h-1 bg-white/[0.07] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"
-                      style={{ width: `${item.bar}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            {/* Market summary card */}
-            <div className="bg-white/[0.03] border border-white/[0.07] rounded-2xl p-8 hover:border-blue-500/20 transition-colors">
-              <div className="text-slate-500 text-xs font-mono mb-6">{'// market_summary'}</div>
-              <div className="mb-5">
-                <div className="text-5xl font-bold text-white">Seller&apos;s</div>
-                <div className="text-blue-400 font-mono text-xl mt-1">Market</div>
-              </div>
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                Oakland County prices are up 3.9% year over year with only ~2 months of supply.
-                Inventory is rising, but well-priced homes still sell at full asking price — a strong time to list.
+            {/* Right: summary card */}
+            <div className="border border-cream/10 p-10">
+              <div className="text-copper text-xs tracking-[0.3em] uppercase mb-8">Market Summary</div>
+              <div className="text-6xl font-playfair text-cream mb-1">Seller&apos;s</div>
+              <div className="text-copper text-sm tracking-[0.2em] uppercase mb-8">Market</div>
+              <p className="text-cream/50 text-sm leading-relaxed mb-10">
+                Metro Detroit home prices continue to climb with limited inventory across all
+                counties. Well-priced homes are still commanding multiple offers. A strong
+                time to list — and to move decisively as a buyer.
               </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 text-blue-400 text-sm font-mono font-semibold hover:text-blue-300 transition-colors"
-              >
-                → discuss your strategy
+              <Link href="/contact"
+                className="inline-flex items-center gap-3 text-copper hover:text-copper/70 text-sm tracking-widest uppercase transition-colors group">
+                <span>Discuss Your Strategy</span>
+                <span className="group-hover:translate-x-1 transition-transform">→</span>
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── YOUTUBE VIDEOS ────────────────────────────────────────────────── */}
-      <section className="py-20 bg-slate-950 border-t border-white/[0.05]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Section header */}
-          <div className="mb-12">
-            <div className="text-blue-400 text-xs font-mono tracking-widest mb-2">
-              {'// media.watch()'}
-            </div>
-            <h2 className="text-3xl font-bold text-white">Featured Videos</h2>
-            <p className="text-slate-400 text-sm mt-3 max-w-xl">
-              Real estate tips, market updates, and local insights — straight from Luyao.
-            </p>
-          </div>
-
-          <div className={`grid gap-6 ${videos.length === 1 ? 'max-w-2xl' : videos.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
-            {videos.map((v) => (
-              <YouTubeEmbed key={v.id} videoId={v.id} title={v.title} />
-            ))}
-          </div>
-
-          {/* Link to YouTube channel */}
-          <div className="mt-10">
-            <a
-              href="https://www.youtube.com/@Luyaorealestatemi/videos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-mono transition-colors"
-            >
-              <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-              </svg>
-              → more videos on YouTube
-            </a>
-          </div>
-
-        </div>
-      </section>
-
       {/* ── SERVICE AREAS ─────────────────────────────────────────────────── */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className="text-blue-600 text-xs font-mono tracking-widest uppercase mb-2">{'// coverage.areas'}</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Areas I Serve</h2>
-            <p className="text-slate-500 mt-4 max-w-xl mx-auto text-sm">
-              Deep local knowledge across Oakland County and the greater Metro Detroit region.
+
+          <div className="mb-14">
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-14 h-px bg-copper" />
+              <span className="text-copper text-xs tracking-[0.3em] uppercase">Coverage</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-playfair text-[#1A1A1A]">
+              All of Greater Detroit
+            </h2>
+            <p className="text-stone mt-3 max-w-2xl">
+              From Oakland County&apos;s premier communities to Ann Arbor — comprehensive
+              coverage across the entire Metro Detroit region.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {serviceAreas.map((area) => (
-              <div
-                key={area.name}
-                className="p-6 rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-md hover:shadow-blue-100/50 transition-all duration-200 group"
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:scale-150 transition-transform" />
-                  <h3 className="font-bold text-slate-900">{area.name}</h3>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed pl-4">{area.description}</p>
+              <div key={area.county} className="border-t-2 border-copper pt-6">
+                <h3 className="font-playfair text-lg font-bold text-[#1A1A1A] mb-1">{area.county}</h3>
+                <p className="text-copper text-xs tracking-[0.2em] uppercase mb-5">{area.highlight}</p>
+                <ul className="space-y-2">
+                  {area.cities.map((city) => (
+                    <li key={city} className="text-stone text-sm flex items-center gap-2.5">
+                      <div className="w-1 h-1 rounded-full bg-warm-line flex-shrink-0" />
+                      {city}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CTA ───────────────────────────────────────────────────────────── */}
-      <section className="py-20 bg-blue-700">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="text-blue-300 text-xs font-mono tracking-widest uppercase mb-4">
-            {'// ready_to_start'}
+      {/* ── YOUTUBE VIDEOS ────────────────────────────────────────────────── */}
+      <section className="py-24 bg-cream-alt">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="mb-12">
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-14 h-px bg-copper" />
+              <span className="text-copper text-xs tracking-[0.3em] uppercase">Featured Videos</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-playfair text-[#1A1A1A]">Real Estate Insights</h2>
+            <p className="text-stone text-sm mt-3 max-w-xl">
+              Market updates, buyer & seller tips, and local insights — straight from Luyao.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            What&apos;s Your Home Worth?
+
+          <div className={`grid gap-6 ${videos.length <= 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
+            {videos.map((v) => (
+              <YouTubeEmbed key={v.id} videoId={v.id} title={v.title} />
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <a href="https://www.youtube.com/@Luyaorealestatemi/videos" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 text-stone hover:text-copper text-sm tracking-widest uppercase transition-colors group">
+              <svg className="w-4 h-4 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span>More on YouTube</span>
+              <span className="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ─────────────────────────────────────────────────────────────── */}
+      <section className="py-28" style={{ background: 'linear-gradient(to bottom, #2C1810, #1C1007)' }}>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <div className="w-14 h-px bg-copper" />
+            <span className="text-copper text-xs tracking-[0.3em] uppercase">Get Started</span>
+            <div className="w-14 h-px bg-copper" />
+          </div>
+          <h2 className="text-4xl sm:text-5xl font-playfair text-cream leading-tight mb-6">
+            What&apos;s Your<br /><span className="italic">Home Worth?</span>
           </h2>
-          <p className="text-blue-100 text-lg mb-10 max-w-xl mx-auto">
-            Get a free, no-obligation home valuation from an Oakland County expert.
+          <p className="text-cream/50 text-lg mb-12 max-w-xl mx-auto">
+            Free home valuation by an expert who knows every corner of Metro Detroit.
             Know your number before you list.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="px-8 py-4 bg-white text-blue-700 hover:bg-blue-50 font-bold rounded-xl transition-colors">
-              Get Free Valuation
+            <Link href="/contact"
+              className="px-8 py-4 bg-copper hover:bg-copper/90 text-white font-semibold tracking-widest uppercase transition-colors">
+              Free Valuation
             </Link>
-            <Link href="/contact" className="px-8 py-4 border-2 border-white/40 text-white hover:bg-white/10 font-semibold rounded-xl transition-colors">
+            <Link href="/contact"
+              className="px-8 py-4 border border-cream/20 hover:border-copper text-cream/70 hover:text-copper font-medium tracking-widest uppercase transition-colors">
               Send a Message
             </Link>
           </div>

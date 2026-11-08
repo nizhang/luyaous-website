@@ -1,81 +1,83 @@
-// Footer is a Server Component — static content, no interactivity needed.
-
 import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <footer className="bg-warm-dark text-cream/60">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
 
-          {/* Brand column */}
+          {/* Brand */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
-                <span className="text-white font-bold text-sm">LJ</span>
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 border border-copper/50 flex items-center justify-center flex-shrink-0">
+                <span className="text-copper font-bold text-sm font-playfair">LJ</span>
               </div>
-              <span className="font-bold text-white text-lg">Luyao Jiang</span>
+              <div>
+                <p className="text-sm font-semibold text-cream leading-tight tracking-wide">Luyao Jiang</p>
+                <p className="text-xs text-copper/70 tracking-widest uppercase leading-tight">EXP Realty LLC</p>
+              </div>
             </div>
-            <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
-              Serving Novi, Troy, and Oakland County with expert real estate
-              guidance. Your home journey starts here.
+            <p className="text-sm leading-relaxed max-w-xs mb-6">
+              Premier real estate guidance across Greater Detroit — Oakland County, Wayne County,
+              Macomb County, Washtenaw County, and beyond.
             </p>
-            {/* Required Michigan real estate disclosures */}
-            <div className="mt-5 text-xs text-slate-500 space-y-1 border-t border-slate-800 pt-4">
+            <div className="text-xs space-y-1 border-t border-cream/10 pt-5">
               <p>License #6501419911 · Michigan Salesperson</p>
               <p>Brokerage: EXP Realty LLC</p>
               <p>Member: NAR · North Oakland County Board of Realtors</p>
             </div>
           </div>
 
-          {/* Quick links column */}
+          {/* Quick links */}
           <div>
-            <h3 className="text-white font-semibold mb-5">Quick Links</h3>
+            <h3 className="text-cream text-xs font-semibold tracking-[0.2em] uppercase mb-6">Quick Links</h3>
             <ul className="space-y-3 text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <a href="https://www.zillow.com/profile/luyaoj" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                  Browse Listings
-                </a>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Luyao
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact
-                </Link>
-              </li>
+              {[
+                { label: 'Home', href: '/', external: false },
+                { label: 'Browse Listings', href: 'https://www.zillow.com/profile/luyaoj', external: true },
+                { label: 'Services', href: '/services', external: false },
+                { label: 'About Luyao', href: '/about', external: false },
+                { label: 'Contact', href: '/contact', external: false },
+              ].map((link) =>
+                link.external ? (
+                  <li key={link.label}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer"
+                      className="hover:text-copper transition-colors">
+                      {link.label}
+                    </a>
+                  </li>
+                ) : (
+                  <li key={link.label}>
+                    <Link href={link.href} className="hover:text-copper transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              )}
             </ul>
           </div>
 
-          {/* Contact column */}
+          {/* Service areas */}
           <div>
-            <h3 className="text-white font-semibold mb-5">Contact</h3>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start gap-3">
-                <span className="text-blue-400 mt-0.5 flex-shrink-0">📍</span>
-                <span>
-                  39555 Orchard Hill Pl, Ste 600<br />
-                  Novi, MI 48375
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="text-blue-400 mt-0.5 flex-shrink-0">🏢</span>
-                <span>EXP Realty LLC</span>
-              </li>
+            <h3 className="text-cream text-xs font-semibold tracking-[0.2em] uppercase mb-6">Coverage</h3>
+            <ul className="space-y-2 text-sm">
+              {[
+                'Oakland County — Birmingham, Troy, Novi, Bloomfield Hills',
+                'Wayne County — Grosse Pointe, Detroit, Livonia, Canton',
+                'Macomb County — Sterling Heights, Shelby Township',
+                'Washtenaw County — Ann Arbor, Saline',
+              ].map((area) => (
+                <li key={area} className="flex items-start gap-2">
+                  <div className="w-1 h-1 rounded-full bg-copper/50 flex-shrink-0 mt-1.5" />
+                  <span>{area}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-3">
+        <div className="mt-14 pt-6 border-t border-cream/10 text-xs flex flex-col sm:flex-row justify-between gap-3">
           <p>© {new Date().getFullYear()} Luyao Jiang. All rights reserved.</p>
           <p>Equal Housing Opportunity · Information deemed reliable but not guaranteed.</p>
         </div>

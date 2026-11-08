@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-}
-
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-playfair: var(--font-playfair-display);
+  --color-cream: #F5EFE6;
+  --color-cream-alt: #EDE8DF;
+  --color-copper: #B8860B;
+  --color-warm-dark: #2C1810;
+  --color-stone: #7A6855;
+  --color-warm-line: #D4C5B0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #F5EFE6;
+  color: #1A1A1A;
 }
 
-/* Offset anchor links for fixed navbar */
 html {
   scroll-padding-top: 4rem;
 }
 
-/* Floating animation used by hero data cards */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50%       { transform: translateY(-12px); }
