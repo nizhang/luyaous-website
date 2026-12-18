@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -78,6 +78,9 @@ export default function ContactForm() {
   const [errors,   setErrors]   = useState<FormErrors>({})
   const [status,   setStatus]   = useState<Status>('idle')
   const [apiError, setApiError] = useState('')
+  // Anti-spam: when the form was shown, and a hidden field only bots fill in
+  const startedAt = useRef(Date.now())
+  const honeypot  = useRef<HTMLInputElement>(null)
 
   const needsAddress = NEEDS_ADDRESS.includes(form.inquiryType)
 
@@ -104,7 +107,11 @@ export default function ContactForm() {
       const res = await fetch('/api/contact', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(form),
+        body:    JSON.stringify({
+          ...form,
+          website:   honeypot.current?.value ?? '',
+          startedAt: startedAt.current,
+        }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error ?? 'Unknown error')
@@ -155,6 +162,14 @@ export default function ContactForm() {
             <div className="w-8 h-px bg-copper" />
             <span className="text-copper text-xs tracking-[0.3em] uppercase">Send a Message</span>
           </div>
+        </div>
+
+        {/* Honeypot — invisible to humans, bots fill it in */}
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <label>
+            Website
+            <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
         </div>
 
         {/* Name */}
