@@ -36,6 +36,7 @@ export default function Footer() {
                 { label: 'Home', href: '/', external: false },
                 { label: 'Browse Listings', href: 'https://www.zillow.com/profile/luyaoj', external: true },
                 { label: 'Services', href: '/services', external: false },
+                { label: 'City Guides', href: '/areas', external: false },
                 { label: 'About Luyao', href: '/about', external: false },
                 { label: 'Contact', href: '/contact', external: false },
                 { label: '★ Leave a Google Review', href: 'https://g.page/r/CR5LBkomIZRIEAI/review', external: true },

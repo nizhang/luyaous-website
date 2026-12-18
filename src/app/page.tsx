@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import CountUp from '@/components/CountUp'
+import { serviceAreas, areaHref } from '@/data/areas'
 import YouTubeEmbed from '@/components/YouTubeEmbed'
 import profileImg from '@/img/profile.jpg'
 import heroImg from '@/img/hero.jpg'
@@ -19,29 +20,6 @@ const marketData = [
   { label: 'Active Listings',    end: 8500, prefix: '',  suffix: '+',    bar: 70 },
   { label: 'Avg Days on Market', end: 28,   prefix: '',  suffix: ' days', bar: 35 },
   { label: 'Sale-to-List Ratio', end: 100,  prefix: '',  suffix: '%',     bar: 90 },
-]
-
-const serviceAreas = [
-  {
-    county: 'Oakland County',
-    highlight: 'Premier Communities',
-    cities: ['Birmingham', 'Bloomfield Hills', 'Troy', 'Novi', 'West Bloomfield', 'Royal Oak', 'Northville', 'Clarkston'],
-  },
-  {
-    county: 'Wayne County',
-    highlight: 'Urban & Established',
-    cities: ['Grosse Pointe', 'Detroit', 'Livonia', 'Canton', 'Plymouth', 'Dearborn'],
-  },
-  {
-    county: 'Macomb County',
-    highlight: 'Growing Communities',
-    cities: ['Sterling Heights', 'Shelby Township', 'Clinton Township', 'St. Clair Shores'],
-  },
-  {
-    county: 'Washtenaw County',
-    highlight: 'University Town & Beyond',
-    cities: ['Ann Arbor', 'Saline', 'Ypsilanti'],
-  },
 ]
 
 const credentials = ['NAR Member', 'EXP Realty', 'Real Estate All Stars 2024', 'Metro Detroit Specialist']
@@ -328,16 +306,27 @@ export default function HomePage() {
                 <h3 className="font-playfair text-lg font-bold text-[#1A1A1A] mb-1">{area.county}</h3>
                 <p className="text-copper text-xs tracking-[0.2em] uppercase mb-5">{area.highlight}</p>
                 <ul className="space-y-2">
-                  {area.cities.map((city) => (
-                    <li key={city} className="text-stone text-sm flex items-center gap-2.5">
-                      <div className="w-1 h-1 rounded-full bg-warm-line flex-shrink-0" />
-                      {city}
-                    </li>
-                  ))}
+                  {area.cities.map((city) => {
+                    const href = areaHref(city)
+                    return (
+                      <li key={city} className="text-stone text-sm flex items-center gap-2.5">
+                        <div className="w-1 h-1 rounded-full bg-warm-line flex-shrink-0" />
+                        {href
+                          ? <Link href={href} className="text-copper hover:text-warm-dark underline underline-offset-4">{city}</Link>
+                          : city}
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             ))}
           </div>
+
+          <Link href="/areas"
+            className="inline-flex items-center gap-3 mt-12 text-copper hover:text-warm-dark text-sm tracking-widest uppercase transition-colors group">
+            <span>Explore City Guides</span>
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
         </div>
       </section>
 

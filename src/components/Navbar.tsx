@@ -28,6 +28,7 @@ export default function Navbar() {
               { label: 'Home', href: '/' },
               { label: 'Listings', href: 'https://www.zillow.com/profile/luyaoj', external: true },
               { label: 'Services', href: '/services' },
+              { label: 'Areas', href: '/areas' },
               { label: 'About', href: '/about' },
               { label: 'Contact', href: '/contact' },
             ].map((link) =>
@@ -76,6 +77,7 @@ export default function Navbar() {
             { label: 'Home', href: '/', external: false },
             { label: 'Listings', href: 'https://www.zillow.com/profile/luyaoj', external: true },
             { label: 'Services', href: '/services', external: false },
+            { label: 'Areas', href: '/areas', external: false },
             { label: 'About', href: '/about', external: false },
             { label: 'Contact', href: '/contact', external: false },
           ].map((link) =>
