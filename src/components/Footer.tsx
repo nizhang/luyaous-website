@@ -38,6 +38,7 @@ export default function Footer() {
                 { label: 'Services', href: '/services', external: false },
                 { label: 'About Luyao', href: '/about', external: false },
                 { label: 'Contact', href: '/contact', external: false },
+                { label: '★ Leave a Google Review', href: 'https://g.page/r/CR5LBkomIZRIEAI/review', external: true },
               ].map((link) =>
                 link.external ? (
                   <li key={link.label}>

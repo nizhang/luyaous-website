@@ -62,6 +62,8 @@ const jsonLd = {
   '@type': 'RealEstateAgent',
   name: 'Luyao Jiang',
   url: 'https://luyaous.com',
+  image: 'https://luyaous.com/opengraph-image.jpg',
+  knowsLanguage: ['en', 'zh'],
   description:
     'Top 5% Metro Detroit real estate agent. Serving Oakland County, Wayne County, Macomb County, Washtenaw County, and all of Greater Detroit.',
   address: {
@@ -79,10 +81,17 @@ const jsonLd = {
     { '@type': 'City', name: 'Bloomfield Hills', containedInPlace: { '@type': 'State', name: 'Michigan' } },
     { '@type': 'City', name: 'Troy',          containedInPlace: { '@type': 'State', name: 'Michigan' } },
     { '@type': 'City', name: 'Novi',          containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Northville',    containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'Royal Oak',     containedInPlace: { '@type': 'State', name: 'Michigan' } },
+    { '@type': 'City', name: 'West Bloomfield', containedInPlace: { '@type': 'State', name: 'Michigan' } },
     { '@type': 'City', name: 'Grosse Pointe', containedInPlace: { '@type': 'State', name: 'Michigan' } },
     { '@type': 'City', name: 'Ann Arbor',     containedInPlace: { '@type': 'State', name: 'Michigan' } },
   ],
-  sameAs: ['https://www.youtube.com/@Luyaorealestatemi'],
+  sameAs: [
+    'https://www.youtube.com/@Luyaorealestatemi',
+    'https://www.zillow.com/profile/luyaoj',
+    'https://www.google.com/search?kgmid=/g/11z1xw8kxt',   // Google Business Profile
+  ],
   memberOf: { '@type': 'Organization', name: 'EXP Realty LLC' },
 }
 

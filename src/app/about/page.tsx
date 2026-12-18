@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description:
       'Top 5% Metro Detroit real estate agent serving all of Greater Detroit with a data-driven, client-first approach.',
     url: 'https://luyaous.com/about',
+    images: ['/opengraph-image.jpg'],
   },
   alternates: { canonical: 'https://luyaous.com/about' },
 }

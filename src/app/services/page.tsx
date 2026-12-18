@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       'Seller strategy, buyer advocacy, expert negotiation, and seamless execution across Greater Detroit, Michigan.',
     url: 'https://luyaous.com/services',
+    images: ['/opengraph-image.jpg'],
   },
   alternates: { canonical: 'https://luyaous.com/services' },
 }

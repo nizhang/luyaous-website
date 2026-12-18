@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     description:
       'Reach Luyao Jiang, Greater Detroit real estate expert. Free valuations and buying/selling consultations across all of Metro Detroit.',
     url: 'https://luyaous.com/contact',
+    images: ['/opengraph-image.jpg'],
   },
   alternates: { canonical: 'https://luyaous.com/contact' },
 }

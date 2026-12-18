@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://luyaous.com/listings',
   },
+  // Sample listings only — keep out of search results until a real IDX feed is wired up
+  robots: { index: false, follow: true },
 }
 
 export default function ListingsPage() {

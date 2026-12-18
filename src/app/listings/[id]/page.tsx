@@ -25,6 +25,9 @@ export async function generateMetadata(
   return {
     title: `${listing.address}, ${listing.city} | Luyao Jiang EXP Realty`,
     description: listing.description,
+    alternates: { canonical: `https://luyaous.com/listings/${listing.id}` },
+    // Sample listings only — keep out of search results until a real IDX feed is wired up
+    robots: { index: false, follow: true },
   }
 }
 
